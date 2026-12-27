@@ -39,7 +39,7 @@ Every value in this table is made up.
 
 - It opens on four diagonal tapes, one per beat at 190 BPM, that say the drink is fictional
 - The tapes leave, and colour floods the page from the mouth of the can
-- The commercial plays muted. The line under it, 「190 BPM を 浴びる」, turns the sound on
+- The commercial plays muted. The line under it, 「CMを音ごと再生」, turns the sound on
 - The rest is the product: what it does, what is in the can, when it goes on sale
 
 <p align="center">

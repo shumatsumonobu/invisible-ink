@@ -449,17 +449,6 @@ html.paused .ic .i-pause, html:not(.paused) .ic .i-play {
   border-bottom: 3px solid var(--yellow);
 }
 
-/* Pressable words are not bold. Yellow and an underline mark them, and the number uses the same thin numerals as the product section */
-.sound .num {
-  font: 300 1.4em/1 "Barlow Condensed", sans-serif;
-}
-
-.sound small {
-  font: 500 .62em "Barlow Condensed", sans-serif;
-  letter-spacing: .08em;
-  margin: 0 .5em 0 .2em;
-}
-
 .eq {
   display: inline-flex;
   align-items: flex-end;

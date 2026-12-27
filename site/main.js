@@ -48,7 +48,7 @@ function warmAudio() {
   } catch { warm = null; }
 }
 for (const type of ["pointerdown", "touchend", "keydown"]) addEventListener(type, warmAudio, { capture: true, passive: true });
-function sync() { again.textContent = root.classList.contains("muted") ? "190 BPM を 浴びる ↑" : "もう一度 ↑"; }
+function sync() { again.textContent = root.classList.contains("muted") ? "CMを音ごと再生 ↑" : "もう一度 ↑"; }
 let userPaused = false;
 document.getElementById("sound").addEventListener("click", soundOn);
 again.addEventListener("click", () => {

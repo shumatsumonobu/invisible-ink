@@ -32,12 +32,12 @@ All values are fictional. Keep them the same on the page, the share image and th
 | Hero, before colour | 音楽がないと わたし 透明 |
 | Hero, after colour | やっと 見つかった |
 | Kind label | 新発売 ／ 炭酸飲料 |
-| Sound button | 190 BPM を 浴びる |
+| Sound button | CMを音ごと再生 |
 | Steps | はじける音が 曲に まざって / ビートになって / 体じゅうに 響いて |
 | Product | イヤホンと INK だけ 持って出る |
 | Product, sub | 炭酸が はじけて 主役の夜が はじまる |
 | Commercial title | INVISIBLE INK 「音楽ごと 飲み干せ」篇 |
-| Back to the commercial | 190 BPM を 浴びる ↑ / もう一度 ↑ |
+| Back to the commercial | CMを音ごと再生 ↑ / もう一度 ↑ |
 | End, lead | 透明なきみも INK ひと口で 今夜 見つかる |
 | End | 音楽ごと 飲み干せ |
 | Footer | INVISIBLE INK は、週末ものづくり部が作った架空の飲み物です |

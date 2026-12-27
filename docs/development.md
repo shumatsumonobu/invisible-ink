@@ -56,7 +56,7 @@ Open `site/index.html` in a browser. The page loads its fonts from [Google Fonts
 | `#awake` | Skips the opening tapes and shows the coloured page |
 | `#still` | Keeps the white page |
 
-With `prefers-reduced-motion`, the tapes, the ring and the spray are skipped.
+The page moves the same way on every device. It does not read `prefers-reduced-motion`.
 
 ## Assets made by hand
 

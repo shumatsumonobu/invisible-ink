@@ -1076,19 +1076,3 @@ body {
   pointer-events: none;
   z-index: 4;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .flood, .ink, .fade, .walker img, .screen video {
-    transition: none;
-  }
-  html.muted .sound {
-    animation: none;
-  }
-  html:not(.muted):not(.paused) .eq i {
-    animation: none;
-    transform: scaleY(.6);
-  }
-}

@@ -11,7 +11,6 @@ const hero = document.querySelector(".hero");
 
 const screen = document.querySelector(".screen");
 const can = document.querySelector(".herocan");
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Found: violet floods out from the mouth of the can and the commercial starts muted
 function awake(play) {
@@ -25,7 +24,7 @@ function awake(play) {
   flood.style.transition = "";
   root.dataset.awake = "1";
   draw();
-  if (!reduced) { fizz(); if (play) { spray(r.left + r.width / 2, r.top + r.height * 0.12, r.height); ring = { x: cx, y: cy, max: Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)), t: 0 }; } }
+  fizz(); if (play) { spray(r.left + r.width / 2, r.top + r.height * 0.12, r.height); ring = { x: cx, y: cy, max: Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)), t: 0 }; }
   if (play) cm.play().catch(() => {});
 }
 // Add sound: play once from the start, with sound
@@ -139,7 +138,6 @@ addEventListener("resize", draw);
 const intro = document.getElementById("intro");
 if (location.hash === "#awake") { intro.remove(); awake(false); }
 else if (location.hash === "#still") intro.remove();
-else if (reduced) { intro.remove(); Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 300))]).then(() => awake(true)); }
 else Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(() => {
   let done = false;
   const end = () => { if (done) return; done = true; intro.classList.add("out"); setTimeout(() => { intro.remove(); awake(true); }, 200); };

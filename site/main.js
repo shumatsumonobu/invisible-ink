@@ -33,8 +33,22 @@ function soundOn() {
   cm.muted = false; cm.loop = false; userPaused = false;
   root.classList.remove("muted");
   cm.currentTime = 0; cm.play().catch(() => {});
+  // The video holds the output open from here on
+  if (warm) setTimeout(() => warm.close().catch(() => {}), 4000);
   sync();
 }
+// Open the audio output on the first press anywhere on the page. A muted video does not hold the output open, so without this the sound starts about half a second after it is asked for
+let warm = null;
+function warmAudio() {
+  if (warm || !cm.muted) return;
+  try {
+    warm = new (window.AudioContext || window.webkitAudioContext)();
+    const tone = warm.createOscillator(), level = warm.createGain();
+    level.gain.value = 0; tone.connect(level).connect(warm.destination); tone.start();
+    warm.resume().catch(() => {});
+  } catch { warm = null; }
+}
+for (const type of ["pointerdown", "touchend", "keydown"]) addEventListener(type, warmAudio, { capture: true, passive: true });
 function sync() { again.textContent = root.classList.contains("muted") ? "190 BPM を 浴びる ↑" : "もう一度 ↑"; }
 let userPaused = false;
 document.getElementById("sound").addEventListener("click", soundOn);

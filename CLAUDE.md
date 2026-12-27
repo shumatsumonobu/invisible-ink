@@ -7,7 +7,7 @@ The launch page and the commercial for INVISIBLE INK, a fictional soda. Read thi
 | Topic | File |
 |---|---|
 | Layout, commands, URL hashes, how assets were made, deploy | `docs/development.md` |
-| Words: the formula, the lines in use, words not to use, how to change a line | `.claude/rules/copy.md` |
+| Words: the formula, words not to use, how to change a line | `.claude/rules/copy.md` |
 | Look: colour, type, motion, controls, the share image | `.claude/rules/visual.md` |
 | What the repo is, for visitors | `README.md` |
 
@@ -26,7 +26,7 @@ Read `docs/development.md` before the first change in a session. Each fact lives
 ## Commits
 
 - Commit and push only when asked. `npm run deploy` publishes the page: run it only when asked
-- Commit messages are in English: one line, imperative, saying what changed (for example `Add the opening tapes to the page`)
+- Commit messages are in English: one line, imperative, saying what changed
 - No attribution lines for an AI tool in commit messages or pull request bodies (`Co-Authored-By`, `Generated with`)
 - Before a commit, run `git status` and add the changed paths one by one
 

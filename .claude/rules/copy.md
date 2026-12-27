@@ -24,41 +24,36 @@ Rules for every word on the page and the share image.
 
 All values are fictional. Keep them the same on the page, the share image and the README.
 
-## Lines in use
+## Words now on the page
 
-| Place | Line |
-|---|---|
-| Opening tapes | 買えない / 飲めない / 全部ネタ / 本気で作った |
-| Hero, before colour | 音楽がないと わたし 透明 |
-| Hero, after colour | やっと 見つかった |
-| Kind label | 新発売 ／ 炭酸飲料 |
-| Sound button | CMを音ごと再生 |
-| Steps | はじける音が 曲に まざって / ビートになって / 体じゅうに 響いて |
-| Product | イヤホンと INK だけ 持って出る |
-| Product, sub | 炭酸が はじけて 主役の夜が はじまる |
-| Commercial title | INVISIBLE INK 「音楽ごと 飲み干せ」篇 |
-| Back to the commercial | CMを音ごと再生 ↑ / もう一度 ↑ |
-| End, lead | 透明なきみも INK ひと口で 今夜 見つかる |
-| End | 音楽ごと 飲み干せ |
-| Footer | INVISIBLE INK は、週末ものづくり部が作った架空の飲み物です |
+The words now on the page are in `site/index.html`. Read them there before you change one.
 
 ## Changing a line
 
 - Show at least five candidates in one table, scored per axis, and let the user choose. Do not change a line on your own
 - A line says what happens to the viewer or how they feel. It is spoken from inside the world of the drink, to the viewer
-- The last lines answer the first one: 「わたし 透明」 is answered by 「透明なきみも … 見つかる」
+- The first line on the page names a trouble. The last lines answer it, speaking to the viewer
+- A pressable word says what pressing it does
 
 ## Words not to use
 
-| Kind | Examples |
+| Kind | Meaning |
 |---|---|
-| Taste words | にがい, 甘くない, 強炭酸, 酒じゃない |
-| Sound-effect words | プシュッ |
-| Commands for a hand action | 開けろ |
-| The effect in the negative | 〜だけじゃ〜しない |
-| Lines already turned down | 化ける, 音楽を 鳴らせ, X で フォロー, 透明 やめた, もっと効く, 音楽と飲め |
+| Taste words | Words that describe how the drink tastes or what is in it |
+| Sound-effect words | Words that imitate a sound |
+| Commands for a hand action | Lines that order the viewer to do something with their hands. The act of drinking is allowed |
+| The effect in the negative | Lines that say what is missing without the drink. Say what the drink adds. The first line on the page, which names the trouble, is the exception |
 | How it was made | Any line saying the images, video or music were made with AI |
-| Visible control labels | 止める, 音を消す (use an icon) |
+| Words for stopping or muting | Those controls are icons |
+
+Lines the user turned down. This is a record: do not propose them again.
+
+- 化ける
+- 音楽を 鳴らせ
+- X で フォロー
+- 透明 やめた
+- もっと効く
+- 音楽と飲め
 
 ## Saying it is fictional
 

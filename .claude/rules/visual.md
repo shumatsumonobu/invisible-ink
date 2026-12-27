@@ -32,7 +32,7 @@ Rules for the look of the page and the share image. The page is a poster: flat c
 
 - Something moves only when the meaning asks for it and you can give the reason in one sentence
 - Nothing keeps moving while the reader reads. The page is a poster
-- What moves today: the opening tapes (one per beat at 190 BPM, 0.316 s), the colour flood from the mouth of the can with a white ring and a spray (once), the commercial, the yellow line that follows reading
+- The things that move are written in `site/main.js` and `site/style.css`. Read them before you add or change motion
 - The page moves the same way on every device. It does not read `prefers-reduced-motion`
 - Do not make the page behave differently by device or by a device setting (reduced motion, data saver, touch) unless the user asks for it. Layout may follow the size and shape of the screen
 

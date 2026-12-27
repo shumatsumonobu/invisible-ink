@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>INVISIBLE INK og image</title>
+<!-- Source of site/og.jpg. Shoot it with: npm run og -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@300;500&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --violet: #5626e2; --yellow: #ffe100; --white: #fff; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--violet); font-synthesis: none; }
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; color: var(--white); }
+  .maker { position: absolute; left: 50px; top: 17px; font: 500 21px "Barlow Condensed", sans-serif; letter-spacing: .2em; }
+  .kind { position: absolute; left: 372px; top: 12px; font: 700 23px "Noto Sans JP", sans-serif; letter-spacing: .08em; white-space: nowrap; }
+  .giant { position: absolute; left: 34px; top: 62px; font: 400 530px/.82 Anton, sans-serif; color: var(--yellow); white-space: nowrap; }
+  .tag { position: absolute; left: 44px; bottom: 22px; font: 900 88px/1 "Noto Sans JP", sans-serif; white-space: nowrap; transform: skewX(-8deg) scaleX(.82); transform-origin: 0 100%; }
+  .tag b { font-weight: 900; color: var(--yellow); }
+  .photo { position: absolute; right: -24px; top: -16px; width: 530px; height: 662px; z-index: 2; object-fit: cover; transform: rotate(2.5deg); }
+  .can { position: absolute; right: 440px; top: 130px; height: 440px; width: auto; transform: rotate(-11deg); z-index: 3; }
+  .date { position: absolute; right: 36px; top: 24px; z-index: 5; font: 300 66px/1 "Barlow Condensed", sans-serif; color: var(--yellow); white-space: nowrap; }
+  .date small { font: 700 24px "Noto Sans JP", sans-serif; color: var(--white); margin-left: 12px; letter-spacing: .06em; }
+  canvas { position: absolute; left: 0; top: 0; width: 1200px; height: 630px; }
+  #near { z-index: 4; }
+  .giant { z-index: 1; } .maker, .kind, .tag { z-index: 5; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <p class="giant">INK</p>
+  <p class="maker">SHUMATSUMONOBU BEVERAGE</p>
+  <p class="kind">新発売 ／ 炭酸飲料</p>
+  <img class="photo" src="../site/assets/sip.webp" alt="">
+  <img class="can" src="../site/assets/can.webp" alt="">
+  <canvas id="near" width="1200" height="630"></canvas>
+  <p class="tag">音楽ごと <b>飲み干せ</b></p>
+  <p class="date">2027.01.15<small>FRI 発売</small></p>
+</div>
+<script>
+// Fizz, drawn once with a fixed seed so the image is the same on every shot.
+// Real fizz is uneven: bubbles rise in thin chains from a few points, most are tiny and a few are big,
+// they grow and drift as they rise, and about half pop on the way up.
+let seed = 20270115;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const near = document.getElementById("near").getContext("2d");
+// Keep drops off the face.
+const keep = (x, y, r) => x < 850 - r;
+const MX = 632, MY = 246;
+// Spray from the mouth of the standing can: a fan of fine drops, thinner the farther they fly.
+for (let k = 0; k < 420; k++) {
+  const g = -Math.PI / 2 - 0.19 + (rnd() - 0.5) * 1.5, d = 8 + 300 * Math.pow(rnd(), 1.6), r = rnd() < 0.05 ? 5 + rnd() * 8 : 1 + rnd() * 3.4 * (1 - d / 400);
+  const x = MX + Math.cos(g) * d * 1.25, y = MY + Math.sin(g) * d * 1.25 + d * d * 0.0009;
+  if (!keep(x, y, r)) continue;
+  { near.globalAlpha = 0.95 * (1 - d / 380); near.fillStyle = "#fff"; near.beginPath(); near.arc(x, y, Math.max(0.8, r), 0, 7); near.fill(); }
+}
+</script>
+</body>
+</html>

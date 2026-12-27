@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja" data-awake="0" class="muted">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INVISIBLE INK | SHUMATSUMONOBU BEVERAGE</title>
+<meta name="description" content="音楽 ＋ INK ＝ 覚醒。INVISIBLE INK は、週末ものづくり部が作った架空の飲み物です。">
+<meta name="theme-color" content="#5626e2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="INVISIBLE INK | 音楽 ＋ INK ＝ 覚醒">
+<meta property="og:description" content="音楽ごと 飲み干せ。週末ものづくり部が作った架空の飲み物、INVISIBLE INK の CM とページ。">
+<meta property="og:url" content="https://invisible-ink-30q.pages.dev/">
+<meta property="og:image" content="https://invisible-ink-30q.pages.dev/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%235626e2%27/%3E%3Crect x=%2720%27 y=%278%27 width=%2724%27 height=%2748%27 rx=%274%27 fill=%27%23fff%27/%3E%3Crect x=%2720%27 y=%278%27 width=%2724%27 height=%279%27 rx=%274%27 fill=%27%23ffe100%27/%3E%3Crect x=%2725%27 y=%2726%27 width=%274%27 height=%2718%27/%3E%3Crect x=%2731%27 y=%2726%27 width=%274%27 height=%2718%27/%3E%3Crect x=%2737%27 y=%2726%27 width=%273%27 height=%2718%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@300;500&family=Noto+Sans+JP:wght@500;700;900&family=M+PLUS+1p:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="intro" id="intro" role="img" aria-label="買えない。飲めない。全部ネタ。本気で作った">
+  <div class="tape" style="--y:17%;--a:-8deg;--from:100%;--d:0s"><span>買えない</span><span>買えない</span><span>買えない</span><span>買えない</span><span>買えない</span><span>買えない</span><span>買えない</span></div>
+  <div class="tape k" style="--y:39%;--a:5deg;--from:-100%;--d:0.316s"><span>飲めない</span><span>飲めない</span><span>飲めない</span><span>飲めない</span><span>飲めない</span><span>飲めない</span><span>飲めない</span></div>
+  <div class="tape" style="--y:61%;--a:-4deg;--from:100%;--d:0.632s"><span>全部ネタ</span><span>全部ネタ</span><span>全部ネタ</span><span>全部ネタ</span><span>全部ネタ</span><span>全部ネタ</span><span>全部ネタ</span></div>
+  <div class="tape v" style="--y:83%;--a:9deg;--from:-100%;--d:0.948s"><span>本気で作った</span><span>本気で作った</span><span>本気で作った</span><span>本気で作った</span><span>本気で作った</span><span>本気で作った</span><span>本気で作った</span></div>
+</div>
+<div class="flood" aria-hidden="true"></div>
+<canvas class="fizz" id="burst" aria-hidden="true"></canvas>
+
+<main>
+  <svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path class="hair" d="M2 1 C 3.2 6, .8 10, 2 15 S 3.2 24, 1.4 30 S .8 40, 2.6 47 S 3.2 58, 1.4 65 S .8 76, 2.6 83 S 3.2 93, 1.8 99"/>
+  </svg>
+  <div class="reveal" id="reveal" aria-hidden="true">
+    <svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path class="paint" d="M2 1 C 3.2 6, .8 10, 2 15 S 3.2 24, 1.4 30 S .8 40, 2.6 47 S 3.2 58, 1.4 65 S .8 76, 2.6 83 S 3.2 93, 1.8 99"/>
+    </svg>
+  </div>
+
+  <header class="hero">
+    <p class="maker label"><span>SHUMATSUMONOBU BEVERAGE</span><span>新発売 ／ 炭酸飲料</span></p>
+    <div class="giant latin" aria-hidden="true"><span>I</span><span>N</span><span>K</span></div>
+    <h1 class="ink">
+      <span class="vh">INVISIBLE INK。</span>
+      <span class="before">音楽<span class="s15">がないと</span><br><span class="s18">わたし</span> <span class="ghost">透明</span><span class="en" lang="en">Without music, I'm invisible</span></span>
+      <span class="after"><span class="s15">やっと</span><br><span class="y">見つかった</span><span class="en" lang="en">Found, at last</span></span>
+    </h1>
+    <div class="stage">
+      <div class="giant latin" aria-hidden="true"><span>I</span><span>N</span><span>K</span></div>
+      <div class="screen">
+        <video id="cm" src="assets/cm.mp4" poster="assets/cm-poster.jpg" playsinline muted loop preload="metadata" aria-label="INVISIBLE INK の CM「音楽ごと 飲み干せ」篇"></video>
+        <div class="ctrl">
+          <button type="button" id="toggle" class="ic" aria-label="止める">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="mute" class="ic" aria-label="音を消す">
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <button class="sound" id="sound" type="button" aria-label="音を出して、CM を最初から再生する">
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span><span class="num">190</span><small>BPM</small>を 浴びる</span>
+          </button>
+        </div>
+      </div>
+      <img class="herocan fade" src="assets/can.webp" alt="INVISIBLE INK の缶" width="768" height="1376">
+      <div class="walker" aria-hidden="true">
+        <img class="gone" src="assets/walk-invisible.webp" alt="" width="768" height="1376">
+        <img class="seen" src="assets/walk-seen.webp" alt="" width="768" height="1376">
+      </div>
+    </div>
+  </header>
+
+  <section class="formula" aria-label="音楽 ＋ INK ＝ 覚醒">
+    <ol>
+      <li><span><span class="label tag">MUSIC</span><span class="term ink">音楽</span></span><span class="op thin" aria-hidden="true">＋</span></li>
+      <li><span><span class="label tag">INVISIBLE INK</span><span class="term ink y latin">INK</span></span><span class="op thin" aria-hidden="true">＝</span></li>
+      <li><span><span class="label tag">AWAKE</span><span class="term ink">覚醒</span></span></li>
+    </ol>
+    <div class="steps">
+      <p class="ink">はじける<span class="s15">音が 曲に まざって</span></p>
+      <p class="ink">ビート<span class="s17">になって</span></p>
+      <p class="ink y"><span class="s18">体じゅうに</span> 響いて</p>
+      <p class="en long" lang="en">The fizz mixes into the song, turns into the beat, and rings through your whole body.</p>
+    </div>
+  </section>
+
+  <section class="product">
+    <div class="shot">
+      <img class="sip fade" src="assets/sip.webp" alt="主人公が、のけぞって INK を飲む。黄色い線が、首を伝う" width="800" height="1000" loading="lazy">
+      <img class="can" src="assets/can.webp" alt="INVISIBLE INK の缶。白い缶に、黄色いふたと、黒い INK の字" width="768" height="1376" loading="lazy">
+    </div>
+    <div>
+      <p class="label">PRODUCT</p>
+      <h2 class="ink">イヤホン<span class="s15">と</span><br><span class="y">INK</span> <span class="s15">だけ</span><br><span class="s15">持って</span>出る</h2>
+      <p class="en" lang="en">Just earphones and INK. Out the door.</p>
+      <p class="sub">炭酸が はじけて <span class="b15">主役</span>の夜が はじまる<span class="en" lang="en">The fizz pops. Your night begins.</span></p>
+      <dl class="spec">
+        <div><dt>内容量<span class="en" lang="en">Volume</span></dt><dd class="thin">350<small>ml</small></dd></div>
+        <div><dt>合う速さ<span class="en" lang="en">Tempo</span></dt><dd class="thin">190<small>BPM</small></dd></div>
+        <div><dt>カロリー<span class="en" lang="en">Energy</span></dt><dd class="thin">0<small>kcal</small></dd></div>
+        <div><dt>値段（税込）<span class="en" lang="en">Price</span></dt><dd class="thin">198<small>円</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scenes">
+    <p class="label">CM / 26.5 SEC</p>
+    <h2 class="ink">MUSIC × <span class="y">INK</span></h2>
+    <p class="title">INVISIBLE INK 「音楽ごと 飲み干せ」篇<span class="en" lang="en">The film: Drink it down. Music and all.</span></p>
+    <div class="strip">
+      <figure class="fade"><img src="assets/scene-1.webp" alt="缶を開けると、泡が吹き上がる" width="540" height="960" loading="lazy"><figcaption class="thin">00:05</figcaption></figure>
+      <figure class="fade"><img src="assets/scene-2.webp" alt="黄色い線が体を走って、主人公が見えるようになる" width="540" height="960" loading="lazy"><figcaption class="thin">00:11</figcaption></figure>
+      <figure class="fade"><img src="assets/scene-3.webp" alt="夜の街を、主人公が笑って歩く。まわりの人が振り向く" width="540" height="960" loading="lazy"><figcaption class="thin">00:14</figcaption></figure>
+      <figure class="fade"><img src="assets/scene-4.webp" alt="ステージで歌う人が、こっちを指さす" width="540" height="960" loading="lazy"><figcaption class="thin">00:19</figcaption></figure>
+    </div>
+    <button class="again" type="button" id="again">もう一度 再生 ↑</button>
+  </section>
+
+  <section class="end">
+    <div class="lead">
+      <p class="ink">透明<span class="s15">なきみも</span></p>
+      <p class="ink"><span class="y">INK</span> <span class="s15">ひと口で</span></p>
+      <p class="ink"><span class="s15">今夜</span> 見つかる</p>
+      <p class="en" lang="en">One sip of INK, and you're found tonight.</p>
+    </div>
+    <h2 class="ink">音楽<span class="s15">ごと</span><br><span class="y">飲み干せ</span></h2>
+    <p class="en big" lang="en">Drink it down. Music and all.</p>
+    <p class="name ink latin">INVISIBLE <span class="y">INK</span></p>
+    <dl class="buy">
+      <div><dt>発売<span class="en" lang="en">On sale</span></dt><dd class="thin">2027.01.15<small>FRI</small></dd></div>
+      <div><dt>売り場<span class="en" lang="en">Where</span></dt><dd class="where"><span class="s14">全国の</span>コンビニ<span class="s14">で</span><span class="en" lang="en">At convenience stores nationwide</span></dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <div class="rule label"><span>SHUMATSUMONOBU BEVERAGE</span><span>© 2026 週末ものづくり部</span><a class="handle" href="https://x.com/shumatsumonobu" target="_blank" rel="noopener" aria-label="週末ものづくり部の X">@shumatsumonobu ↗</a></div>
+    <p class="note">INVISIBLE INK は、週末ものづくり部が作った架空の飲み物です<span class="en long" lang="en">INVISIBLE INK is a fictional drink made by Shumatsumonobu.</span></p>
+  </footer>
+</main>
+
+
+<script src="main.js"></script>
+</body>
+</html>
